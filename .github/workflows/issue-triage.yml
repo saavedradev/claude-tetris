@@ -81,6 +81,11 @@ jobs:
                - **Propuesta de solución**: concrete approach to implement the fix (no code changes applied), including risks and what to test
                - **Información faltante**: questions for the reporter, if any
 
+               Format the whole comment as GitHub-flavored markdown so GitHub renders it correctly:
+               use `###` headings for each section, bullet or numbered lists, fenced code blocks with a
+               language tag (```js), inline code for file:line references (`game.js:42`), and no raw HTML
+               except the `<!-- claude-triage -->` marker.
+
             3. POST. The diagnosis must live in ONE comment that is updated on every run, not duplicated.
                - Look for an existing comment containing the marker `<!-- claude-triage -->`:
                  `gh api repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments --jq '.[] | select(.body | contains("<!-- claude-triage -->")) | .id' | head -1`
