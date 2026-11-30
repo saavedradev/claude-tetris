@@ -39,6 +39,12 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const themeToggle = document.getElementById('theme-toggle');
+const themeLabel = document.getElementById('theme-label');
+
+const THEME_KEY = 'tetris-theme';
+// Colores del canvas leídos de las variables CSS; se actualizan al cambiar de tema
+const themeColors = { grid: '#22222e', highlight: 'rgba(255,255,255,0.12)', outline: 'rgba(0,0,0,0)', ghostAlpha: 0.2 };
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
@@ -163,13 +169,17 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
   context.fillStyle = color;
   context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
   // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
+  context.fillStyle = themeColors.highlight;
   context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
+  // contorno (solo visible en modo claro para dar contraste sobre fondo blanco)
+  context.strokeStyle = themeColors.outline;
+  context.lineWidth = 1;
+  context.strokeRect(x * size + 1.5, y * size + 1.5, size - 3, size - 3);
   context.globalAlpha = 1;
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#22222e';
+  ctx.strokeStyle = themeColors.grid;
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -199,7 +209,7 @@ function draw() {
   for (let r = 0; r < current.shape.length; r++)
     for (let c = 0; c < current.shape[r].length; c++)
       if (current.shape[r][c])
-        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, 0.2);
+        drawBlock(ctx, current.x + c, gy + r, current.shape[r][c], BLOCK, themeColors.ghostAlpha);
 
   // current piece
   for (let r = 0; r < current.shape.length; r++)
@@ -216,6 +226,38 @@ function drawNext() {
   for (let r = 0; r < shape.length; r++)
     for (let c = 0; c < shape[r].length; c++)
       drawBlock(nextCtx, offX + c, offY + r, shape[r][c], NB);
+}
+
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function applyTheme(theme) {
+  const light = theme === 'light';
+  if (light) document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+
+  const css = getComputedStyle(document.documentElement);
+  themeColors.grid = css.getPropertyValue('--grid').trim();
+  themeColors.highlight = css.getPropertyValue('--block-highlight').trim();
+  themeColors.outline = css.getPropertyValue('--block-outline').trim();
+  themeColors.ghostAlpha = light ? 0.3 : 0.2;
+
+  themeToggle.setAttribute('aria-checked', String(light));
+  themeLabel.textContent = light ? 'Claro' : 'Oscuro';
+  try { localStorage.setItem(THEME_KEY, theme); } catch { /* sin persistencia */ }
+
+  // Redibujar aunque el bucle esté detenido (pausa / game over)
+  if (current) draw();
+  if (next) drawNext();
+}
+
+function toggleTheme() {
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
 }
 
 function endGame() {
@@ -276,6 +318,7 @@ function init() {
 
 document.addEventListener('keydown', e => {
   if (e.code === 'KeyP') { togglePause(); return; }
+  if (e.code === 'KeyT') { toggleTheme(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
     case 'ArrowLeft':
@@ -300,5 +343,11 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+themeToggle.addEventListener('click', () => {
+  toggleTheme();
+  themeToggle.blur(); // evita que Space/Enter vuelvan a activar el switch
+});
 
+applyTheme(loadTheme());
+requestAnimationFrame(() => document.documentElement.classList.add('theme-ready'));
 init();
