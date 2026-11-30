@@ -8,10 +8,10 @@ const COLORS = [
   null,
   '#4dd0e1', // I - cyan
   '#ffd54f', // O - yellow
-  '#ba68c8', // T - purple
+  '#f06292', // T - pink
   '#81c784', // S - green
   '#e57373', // Z - red
-  '#7986cb', // J - indigo
+  '#9c27b0', // J - purple
   '#ffb74d', // L - orange
 ];
 
