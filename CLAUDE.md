@@ -91,6 +91,12 @@ Shows predicted final Y position (`ghostY`) by stepping down until collision. Re
 - **Soft drop** (↓): move down 1 cell, +1 point
 - **Hard drop** (Space): jump to ghostY, +2 points per cell fallen
 
+### Theme (light/dark)
+
+- Colors live in CSS custom properties: `:root` = dark (default), `[data-theme="light"]` = light override.
+- `applyTheme(theme)` sets `data-theme` on `<html>`, caches canvas colors (`--grid`, `--block-highlight`, `--block-outline`) in `themeColors`, persists to `localStorage` (`tetris-theme`) and redraws both canvases (needed when the loop is stopped by pause/game over).
+- Toggled by the `#theme-toggle` switch in the side panel or the `T` key.
+
 ## File responsibilities
 
 | File | Role |
