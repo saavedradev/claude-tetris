@@ -113,7 +113,7 @@ Edit constants in `game.js`:
 | --- | --- | --- |
 | `COLS`, `ROWS` | 10, 20 | Board dimensions (adjust canvas width/height in HTML too) |
 | `BLOCK` | 30 | Cell size in pixels |
-| `COLORS` | 7 colors (1–7) | RGB for each piece type |
+| `SKINS` | retro / neon / pastel / pixel | Per-skin `colors` (1–7) and `draw(ctx, x, y, size, color)` for each block |
 | `LINE_SCORES` | [0, 100, 300, 500, 800] | Points for 1/2/3/4 lines |
 | `dropInterval` (initial) | 1000 | Starting fall speed (ms); scales as `max(100, 1000 − (level − 1) × 90)` |
 
