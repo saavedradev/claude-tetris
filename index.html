@@ -47,7 +47,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
             <li><kbd>T</kbd> tema</li>
           </ul>
         </div>
@@ -55,10 +55,42 @@
     </div>
 
     <div id="overlay" class="overlay hidden">
-      <div class="overlay-box">
-        <p id="overlay-title">GAME OVER</p>
+      <!-- Game over -->
+      <div id="gameover-panel" class="overlay-box hidden">
+        <p id="overlay-title" class="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+
+      <!-- Menú de pausa -->
+      <div id="pause-panel" class="overlay-box hidden" role="dialog" aria-labelledby="pause-title">
+        <p id="pause-title" class="overlay-title">PAUSA</p>
+        <button id="resume-btn" class="menu-btn primary" type="button">Reanudar</button>
+        <button id="pause-restart-btn" class="menu-btn" type="button">Reiniciar</button>
+        <button id="controls-btn" class="menu-btn" type="button">Ver controles</button>
+        <div class="level-picker">
+          <span class="level-label">Nivel inicial</span>
+          <div class="stepper">
+            <button id="level-down" class="stepper-btn" type="button" aria-label="Bajar nivel inicial">−</button>
+            <span id="start-level-value" aria-live="polite">1</span>
+            <button id="level-up" class="stepper-btn" type="button" aria-label="Subir nivel inicial">+</button>
+          </div>
+          <span class="level-hint">Se aplica a la próxima partida</span>
+        </div>
+      </div>
+
+      <!-- Controles (dentro del menú de pausa) -->
+      <div id="controls-panel" class="overlay-box hidden" role="dialog" aria-labelledby="controls-title">
+        <p id="controls-title" class="overlay-title">CONTROLES</p>
+        <ul class="overlay-controls">
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Space</kbd> caída</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> pausa</li>
+          <li><kbd>T</kbd> tema</li>
+        </ul>
+        <button id="controls-back-btn" class="menu-btn" type="button">Volver</button>
       </div>
     </div>
   </div>
